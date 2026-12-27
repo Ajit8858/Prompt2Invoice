@@ -1,0 +1,32 @@
+# The "front door" (replaces Caddy). Needs the Traefik controller installed.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: invoice
+  namespace: invoice
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:                     # AWS with a domain: add   host: yourdomain.com   above "http:"
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 4000
+          - path: /uploads
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 4000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 5173

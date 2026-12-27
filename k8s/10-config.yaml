@@ -1,0 +1,12 @@
+# Settings that are NOT secret. Change the two URLs to your real public address.
+# Local test:  http://localhost
+# AWS:         https://yourdomain.com   (no port, no slash at the end)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: invoice
+data:
+  FRONTEND_URL: "http://localhost"
+  PUBLIC_API_URL: "http://localhost"
+  GEMINI_MODELS: "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-flash-latest"
